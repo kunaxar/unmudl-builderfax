@@ -63,10 +63,10 @@ button{font-family:inherit}
 /* profile */
 .pgrid{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
 .side{flex:1 1 260px;max-width:290px;min-width:240px;display:flex;flex-direction:column;gap:16px}
-.box{border:1px solid var(--line);border-radius:4px}
-.achiever{position:absolute;left:-6px;top:42px;display:inline-flex;align-items:center;gap:5px;padding:4px 12px;background:#F1ECF6;color:var(--purple);font-size:13px;border-radius:3px}
+.box{border:1px solid var(--line);border-radius:6px;background:#FFFFFF}
+.achiever{position:absolute;left:auto;right:12px;top:12px;display:inline-flex;align-items:center;gap:5px;padding:4px 12px;background:#F1ECF6;color:var(--purple);font-size:13px;border-radius:3px}
 .avatar-lg{width:92px;height:92px;border-radius:999px;background:#B79CC9;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:600}
-.navlink{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:4px;color:var(--ink);text-decoration:none;font-size:15px;background:none;border:none;width:100%;text-align:left;cursor:pointer}
+.navlink{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:15px;background:none;border:none;width:100%;text-align:left;cursor:pointer}
 .navlink:hover{background:#F6F3F9;color:var(--ink)}
 .navlink.on{background:#F1EFF4;color:var(--purple)}
 .qlink{font-size:14px;text-decoration:none;color:var(--purple);background:none;border:none;padding:0;text-align:left;cursor:pointer}
@@ -187,16 +187,22 @@ button{font-family:inherit}
 .mocknav a.on{background:#FFFFFF;color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 /* builderfax score */
-.bfxcard{background:#14161A;border-radius:8px;padding:18px 18px 14px;color:#FFFFFF}
-.bfxlbl{margin:0 0 6px;text-align:center;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#B9BEC7;font-weight:600}
-.bfxasof{margin:2px 0 0;text-align:center;font-size:11.5px;color:#8B9099}
-.grf{background:none;border:0;color:#8B9099;cursor:pointer;padding:0 0 0 2px;display:inline-flex;vertical-align:-2px}
-.bfxnote{margin:4px 0 12px;font-size:13px;line-height:19px;color:#D1D5DB;text-align:center}
-.bfxcta{width:100%;background:#FFFFFF;color:#1F1B24;min-height:38px;font-size:14px}
-.bfxsub{margin:8px 0 0;font-size:11.5px;color:#8B9099;text-align:center}
-.bfxfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #2A2E34;font-size:12px;color:#9CA3AF}
+.bfxcard{flex:0 1 360px;background:#FFFFFF;border:1px solid var(--line);border-radius:6px;padding:20px 20px 16px}
+.bfxhd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bfxlbl{margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.bfxasof{margin:6px 0 0;text-align:center;font-size:12px;color:var(--muted)}
+.grf{background:none;border:0;color:var(--muted);cursor:pointer;padding:0 0 0 2px;display:inline-flex;vertical-align:-2px}
+.grf:hover{color:var(--purple)}
+.bfxnote{margin:6px 0 14px;font-size:13px;line-height:19px;color:#4F4A57;text-align:center}
+.bfxcta{width:100%;min-height:40px;font-size:14px}
+.bfxsub{margin:8px 0 0;font-size:12px;color:var(--muted);text-align:center}
+.bfxfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
 .bfxfoot span{display:inline-flex;align-items:center;gap:6px}
-.bfxfoot a{color:#C9CCD6;text-decoration:none}
+.bfxfoot a{color:var(--purple);text-decoration:none}
+.bfxfoot a:hover{text-decoration:underline}
+/* walkthrough trigger */
+.wtbtn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--line-2);border-radius:999px;background:#FFFFFF;color:#4F4A57;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit}
+.wtbtn:hover{border-color:#CDBBDD;color:var(--purple)}
 </style>
 </head>
 <body>
@@ -432,6 +438,7 @@ function header(r){
    '<a class="topnav" href="#/jobs" aria-label="Search jobs">'+ic('search')+'</a>'+
   '</nav>'+
   '<div class="hdr-r">'+
+   '<button class="wtbtn" id="wt-toggle" type="button" aria-label="Walkthrough steps">Steps</button>'+
    '<button class="topnav" data-act="toast" aria-label="Cart">'+ic('cart',22)+'</button>'+
    '<button class="topnav" data-act="toast" aria-label="My applications">'+ic('doc',22)+'</button>'+
    '<button class="topnav bell" data-act="toast" aria-label="Notifications, 3 unread">'+ic('bell',22)+'<em>3</em></button>'+
@@ -541,9 +548,9 @@ function renderProfile(tab){
     return '<button class="navlink" data-act="toast">'+ic(n[0])+n[1]+'</button>';
   }).join('');
   const body = {info:tabInfo, education:tabEdu, employment:tabEmp, skills:tabSkills, certifications:tabCerts, social:tabSocial, additional:tabAdd}[tab]();
-  return '<div class="wrap"><h1 style="font-size:26px;font-weight:500;margin-bottom:18px">Welcome, Ryan</h1><div class="pgrid">'+
+  return '<div class="wrap"><h1 style="font-size:26px;font-weight:500;margin-bottom:18px;line-height:34px">Welcome, Ryan</h1><div class="pgrid">'+
   '<aside class="side">'+
-   '<div class="box" style="padding:24px 6px;position:relative"><span class="achiever">'+ic('medal',13)+'Achiever</span>'+
+   '<div class="box" style="padding:20px 12px;position:relative"><span class="achiever">'+ic('medal',13)+'Achiever</span>'+
     '<div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:0 10px">'+
      '<div class="avatar-lg">RM</div><p class="label" style="margin-top:14px;font-size:14px">Member since March 2024</p>'+
      '<p style="font-size:14px;color:var(--purple)">ryan.mitchell@example.com</p><p style="font-size:14px">Unmudl ID: 261084392</p>'+
@@ -554,7 +561,7 @@ function renderProfile(tab){
   '</aside>'+
   '<div class="pmain">'+
    '<div style="display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:flex-start">'+
-    '<div style="flex:1 1 320px"><h2 style="font-size:28px;font-weight:500">My Profile</h2><p class="label" style="font-size:15px;line-height:22px;margin-top:10px;max-width:420px">Keep your details current so we can match you with the right courses, funding and employers.</p></div>'+
+    '<div style="flex:1 1 320px"><h2 style="font-size:24px;font-weight:500;line-height:32px">My Profile</h2><p class="label" style="font-size:15px;line-height:22px;margin-top:10px;max-width:420px">Keep your details current so we can match you with the right courses, funding and employers.</p></div>'+
     bfxScoreCard()+
    '</div>'+
    '<div class="banner"><div style="flex:1 1 320px"><p style="font-size:20px;font-weight:500">Fill your profile from your resume</p><p style="font-size:14px;margin-top:8px;color:#EDE6F4">PDF or Word. You review everything before it\'s saved.</p>'+
@@ -686,26 +693,26 @@ function scoreGauge(score){
     const on = score !== null && (i / (n - 1)) <= (score / 100);
     const x1 = cx + Math.cos(a) * r, y1 = cy + Math.sin(a) * r;
     const x2 = cx + Math.cos(a) * (r + 9), y2 = cy + Math.sin(a) * (r + 9);
-    t += '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+(on ? '#6FE39B' : '#3B4046')+'" stroke-width="2.4" stroke-linecap="round"/>';
+    t += '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+(on ? 'var(--purple)' : '#E4DFEC')+'" stroke-width="2.4" stroke-linecap="round"/>';
   }
   const num = score === null
-    ? '<text x="130" y="120" text-anchor="middle" font-family="Figtree,Arial" font-size="42" font-weight="700" fill="#6B7280">&mdash;</text>'
-    : '<text x="130" y="120" text-anchor="middle" font-family="Figtree,Arial" font-size="44" font-weight="700" fill="#FFFFFF">'+score+'</text>';
+    ? '<text x="130" y="120" text-anchor="middle" font-family="Figtree,Arial" font-size="42" font-weight="700" fill="#B7B1C0">&mdash;</text>'
+    : '<text x="130" y="120" text-anchor="middle" font-family="Figtree,Arial" font-size="44" font-weight="700" fill="#1F1B24">'+score+'</text>';
   return '<svg viewBox="0 0 260 150" aria-hidden="true" style="width:100%;max-width:270px;display:block;margin:0 auto">'+t+num+
-    '<text x="18" y="143" font-family="Figtree,Arial" font-size="11.5" fill="#8B9099">10</text>'+
-    '<text x="242" y="143" text-anchor="end" font-family="Figtree,Arial" font-size="11.5" fill="#8B9099">100</text></svg>';
+    '<text x="18" y="143" font-family="Figtree,Arial" font-size="11.5" fill="#8B8494">10</text>'+
+    '<text x="242" y="143" text-anchor="end" font-family="Figtree,Arial" font-size="11.5" fill="#8B8494">100</text></svg>';
 }
 function bfxScoreCard(){
   const refresh = '<svg class="ic" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 10-2.8 6.3"/><path d="M20.5 4.5v5h-5"/></svg>';
   if (!S.bfx) {
-    return '<div class="bfxcard" style="flex:0 1 360px">'+
-      '<p class="bfxlbl">Builderfax Score</p>'+scoreGauge(null)+
+    return '<div class="bfxcard">'+
+      '<div class="bfxhd"><p class="bfxlbl">Builderfax Score</p></div>'+scoreGauge(null)+
       '<p class="bfxnote">Employers see this score on your profile. Connect your BuilderFax account to see it.</p>'+
       '<button class="btn bfxcta" data-act="connectBfx">Connect BuilderFax</button>'+
       '<p class="bfxsub">One consent. Your credentials and profile sync automatically.</p></div>';
   }
-  return '<div class="bfxcard" style="flex:0 1 360px">'+
-    '<p class="bfxlbl">Builderfax Score</p>'+scoreGauge(85)+
+  return '<div class="bfxcard">'+
+    '<div class="bfxhd"><p class="bfxlbl">Builderfax Score</p></div>'+scoreGauge(85)+
     '<p class="bfxasof">As of Oct 25, 2026 <button class="grf" data-act="scoreRefresh" aria-label="Refresh score">'+refresh+'</button></p>'+
     '<div class="bfxfoot"><span>'+ic('shield',13)+'Built from your verified credentials</span><a href="#/profile/certifications">How to improve</a></div></div>';
 }
@@ -823,23 +830,23 @@ window.addEventListener('hashchange', () => {
 });
 function mountSteps(steps, jump) {
   var css = document.createElement('style');
-  css.textContent = '#wt{position:fixed;left:0;top:0;bottom:0;width:236px;background:#17181C;color:#E7E8EC;z-index:2147483000;font-family:Inter,Figtree,system-ui,sans-serif;font-size:13px;display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .2s}'+
-  '#wt.open{transform:none}#wt .h{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 10px;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#9DA1AD}'+
-  '#wt .h button{background:none;border:0;color:#9DA1AD;cursor:pointer;font-size:18px;line-height:1;padding:2px 6px}'+
-  '#wt ol{list-style:none;margin:0;padding:4px 8px 16px;overflow:auto}#wt li{margin:0}'+
-  '#wt li button{width:100%;display:flex;gap:10px;align-items:flex-start;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:9px 10px;border-radius:8px;cursor:pointer;line-height:18px}'+
-  '#wt li button:hover{background:#25272D}#wt li.on button{background:#2E3038;color:#fff}'+
-  '#wt li i{flex:none;width:20px;height:20px;border-radius:50%;background:#33363F;color:#C9CCD6;font-style:normal;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:-1px}'+
-  '#wt li.on i{background:#fff;color:#17181C}'+
-  '#wtb{position:fixed;left:0;top:96px;z-index:2147483000;background:#17181C;color:#fff;border:0;border-radius:0 8px 8px 0;padding:10px 12px;font:600 12px Inter,Figtree,system-ui,sans-serif;cursor:pointer;display:none}'+
-  'body.wt-pad{padding-left:236px}@media(max-width:760px){#wt{width:220px}body.wt-pad{padding-left:0}}';
+  css.textContent = '#wt{position:fixed;left:0;top:0;bottom:0;width:248px;background:#FFFFFF;border-right:1px solid var(--line);z-index:60;font-family:Inter,Figtree,system-ui,sans-serif;display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 30px rgba(31,27,36,.07)}'+
+  '#wt.open{transform:none}#wt .h{display:flex;align-items:center;justify-content:space-between;padding:18px 16px 10px;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}'+
+  '#wt .h button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:18px;line-height:1;padding:2px 6px;border-radius:4px}'+
+  '#wt .h button:hover{background:#F6F3F9;color:var(--ink)}'+
+  '#wt ol{list-style:none;margin:0;padding:4px 10px 16px;overflow:auto}#wt li{margin:0}'+
+  '#wt li button{width:100%;display:flex;gap:10px;align-items:flex-start;text-align:left;background:none;border:0;color:var(--ink);font:inherit;font-size:13.5px;padding:9px 10px;border-radius:6px;cursor:pointer;line-height:19px}'+
+  '#wt li button:hover{background:#F6F3F9}#wt li.on button{background:#F1EFF4;color:var(--purple)}'+
+  '#wt li i{flex:none;width:20px;height:20px;border-radius:50%;background:#F1EFF4;color:var(--purple);font-style:normal;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:-1px}'+
+  '#wt li.on i{background:var(--purple);color:#fff}'+
+  'body.wt-pad{padding-left:248px}@media(max-width:760px){#wt{width:236px}body.wt-pad{padding-left:0}}';
   document.head.appendChild(css);
   var p = document.createElement('div'); p.id = 'wt'; p.setAttribute('aria-label', 'Walkthrough steps');
   p.innerHTML = '<div class="h"><span>Walkthrough</span><button type="button" aria-label="Hide steps" data-c>&times;</button></div><ol>' +
     steps.map(function (s, i) { return '<li><button type="button" data-i="' + i + '"><i>' + (i + 1) + '</i><span>' + s + '</span></button></li>'; }).join('') + '</ol>';
-  var b = document.createElement('button'); b.id = 'wtb'; b.type = 'button'; b.textContent = 'Steps';
-  document.body.appendChild(p); document.body.appendChild(b);
-  function setOpen(o) { p.classList.toggle('open', o); document.body.classList.toggle('wt-pad', o); b.style.display = o ? 'none' : 'block'; }
+  document.body.appendChild(p);
+  function setOpen(o) { p.classList.toggle('open', o); document.body.classList.toggle('wt-pad', o); }
+  document.addEventListener('click', function (e) { if (e.target.closest('#wt-toggle')) { setOpen(!p.classList.contains('open')); } });
   p.addEventListener('click', function (e) {
     if (e.target.closest('[data-c]')) { setOpen(false); return; }
     var x = e.target.closest('[data-i]'); if (!x) return;
@@ -848,7 +855,6 @@ function mountSteps(steps, jump) {
     jump(i);
     if (window.innerWidth <= 760) setOpen(false);
   });
-  b.addEventListener('click', function () { setOpen(true); });
   setOpen(window.innerWidth >= 1000);
 }
 
