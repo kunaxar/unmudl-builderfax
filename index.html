@@ -631,10 +631,18 @@ function renderJob(j){
     '<h2 id="apply-h" style="font-size:26px;font-weight:400;text-align:center">Apply Now</h2>'+'<div style="border:1px solid #F6D3C6;background:#FFF8F5;border-radius:4px;padding:12px 14px;display:flex;flex-direction:column;gap:8px"><span class="bfxl"><i>B</i>BuilderFax</span><p style="font-size:13px;line-height:19px"><strong>Applying with your BuilderFax work profile.</strong> Your resume and '+vCount+' verified credentials are already filled in.</p></div>'+
     '<div><label class="field-l" for="fn">Full Name*</label><input class="input" id="fn" value="Ryan Mitchell" disabled></div>'+
     '<div><label class="field-l" for="em">Email*</label><input class="input" id="em" value="ryan.mitchell@example.com" disabled></div>'+
-    '<div><p class="field-l">Add your Resume*</p><div style="display:flex;align-items:center;gap:12px"><button type="button" class="btn btn-p" data-act="toast" data-msg="Not available right now." style="min-height:34px;font-size:13px">Add File</button><span style="font-size:13px;color:var(--muted)">PDF, DOCX files</span></div></div>'+
-    '<div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)"><span style="flex:1;height:1px;background:var(--line)"></span>or<span style="flex:1;height:1px;background:var(--line)"></span></div>'+
-    '<div><label class="sr" for="rs">Select a resume</label><select id="rs" style="width:100%;min-height:40px;border:1px solid #DCD6E3;border-radius:3px;padding:0 10px;font-family:inherit;font-size:14px;background:#FFFFFF">'+(S.bfx ? '<option>BuilderFax work profile</option>' : '')+'<option>Ryan_Mitchell_Resume_2026.pdf</option><option>Ryan_Mitchell_Robotics.pdf</option></select></div>'+
-    '<button type="button" class="btn btn-o" data-act="toast" style="width:100%">Create a Resume</button>'+
+    (S.bfx ?
+      '<div><p class="field-l">Resume*</p>'+
+      '<div style="border:1px solid #DCD6E3;border-radius:3px;padding:10px 12px;background:#FBF9FD">'+
+       '<div style="display:flex;align-items:center;gap:9px"><span style="color:var(--purple);flex:none">'+ic('doc',17)+'</span><p id="rsTitle" style="flex:1;min-width:0;font-size:14px;font-weight:600;line-height:18px">BuilderFax work profile</p></div>'+
+       '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:5px"><p id="rsMeta" style="font-size:12px;color:var(--muted)">PDF &middot; Synced from BuilderFax</p><button type="button" class="qlink" data-act="rsChange" style="flex:none;font-size:12.5px">Change</button></div>'+
+      '</div>'+
+      '<div id="rsAlt" hidden style="margin-top:10px"><label class="sr" for="rs">Select a resume</label><select id="rs" style="width:100%;min-height:40px;border:1px solid #DCD6E3;border-radius:3px;padding:0 10px;font-family:inherit;font-size:14px;background:#FFFFFF"><option>BuilderFax work profile</option><option>Ryan_Mitchell_Resume_2026.pdf</option><option>Ryan_Mitchell_Robotics.pdf</option></select></div></div>'
+     :
+      '<div><p class="field-l">Add your Resume*</p><div style="display:flex;align-items:center;gap:12px"><button type="button" class="btn btn-p" data-act="toast" data-msg="Not available right now." style="min-height:34px;font-size:13px">Add File</button><span style="font-size:13px;color:var(--muted)">PDF, DOCX files</span></div></div>'+
+      '<div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)"><span style="flex:1;height:1px;background:var(--line)"></span>or<span style="flex:1;height:1px;background:var(--line)"></span></div>'+
+      '<div><label class="sr" for="rs">Select a resume</label><select id="rs" style="width:100%;min-height:40px;border:1px solid #DCD6E3;border-radius:3px;padding:0 10px;font-family:inherit;font-size:14px;background:#FFFFFF"><option>Ryan_Mitchell_Resume_2026.pdf</option><option>Ryan_Mitchell_Robotics.pdf</option></select></div>'+
+      '<button type="button" class="btn btn-o" data-act="toast" style="width:100%">Create a Resume</button>')+
     '<label class="chk"><input type="checkbox" id="chkV" checked><span>Include my verified certifications ('+vCount+') with this application</span></label>'+
     '<label class="chk"><input type="checkbox" id="chkF"><span>I have read and acknowledged the <a href="#" data-act="toast" style="text-decoration:none">FERPA Release</a> and <a href="#" data-act="toast" style="text-decoration:none">Job Applicant Privacy Policy</a></span></label>'+
     '<p class="err" id="errF">Please acknowledge the FERPA Release and Privacy Policy to apply.</p>'+
@@ -798,6 +806,7 @@ document.addEventListener('click', e => {
   if (act === 'toast') { if (a.tagName === 'A' || a.tagName === 'BUTTON') e.preventDefault(); toast(a.dataset.msg); }
   if (act === 'close') { S.modal = null; renderModal(); }
   if (act === 'cred') { S.modal = {type:'cred', id:a.dataset.id}; renderModal(); }
+  if (act === 'rsChange') { const el = document.getElementById('rsAlt'); if (el) { el.hidden = !el.hidden; } }
   if (act === 'bfx') { toast('BuilderFax is connected. Everything on your profile is shared automatically.'); }
   if (act === 'connectBfx') { S.modal = {type:'connect'}; renderModal(); }
   if (act === 'doConnect') { S.bfx = true; S.bfxN = S.creds.filter(c => c.v).length; S.modal = null; render(); toast('BuilderFax connected. Your score is in.'); }
@@ -821,6 +830,11 @@ document.addEventListener('input', e => { if (e.target.id === 'q') { S.q = e.tar
 document.addEventListener('change', e => {
   if (e.target.id === 'sort') { S.sort = e.target.value; renderList(); }
   if (e.target.id === 'chkF' && e.target.checked) document.getElementById('errF').classList.remove('show');
+  if (e.target.id === 'rs') {
+    const t = document.getElementById('rsTitle'), mt = document.getElementById('rsMeta');
+    if (t) t.textContent = e.target.value;
+    if (mt) mt.textContent = e.target.value === 'BuilderFax work profile' ? 'PDF &middot; Synced from BuilderFax' : 'PDF &middot; Uploaded by you';
+  }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.modal) { S.modal = null; renderModal(); } });
 window.addEventListener('hashchange', () => {
